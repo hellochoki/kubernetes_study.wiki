@@ -9,7 +9,6 @@
 - Pod 내부 컨테이너 간에 localhost로 통신 가능 -> 포트 충돌 주의
 - Pod 안에서 네트워크와 볼륨 등 자원을 공유함
 
-
 ### PodIP는 클러스터 안에서만 접근할 수 있다.
 - 클러스터 외부 트래픽을 받기 위해서는 **Service 혹은 Ingress 오브젝트**가 필요함
 
@@ -19,5 +18,10 @@ kubectl scale 명령어로 개수 조정, --replicas=3 명령어로 3개 실행 
 
 kubectl get pod
 
-
-# Pod : Container = 1:1 or 1:N 결정
+### Pod : Container = 1:1 or 1:N 결정 시 고려 사항
+1) 컨테이너들의 라이프 사이클이 같은가? 
+- Pod lifecycle = Container lifecycle
+2) 스케일링 요구사항이 같은가?
+- 웹 서버 vs 데이터베이스, 트래픽이 많은 서비스 vs 적은 서비스
+3) 인프라 활용도가 더 높아지는 방향으로
+- 쿠버네티스가 노드 리소스 등 여러 상태를 고려하여 Pod를 스케쥴링
