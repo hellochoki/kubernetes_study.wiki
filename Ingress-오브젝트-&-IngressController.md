@@ -27,3 +27,7 @@
                     name: order            # 서비스 이름
                     port:
                       number:80            # 서비스 포트
+
+
+###
+host, path 등으로 분류할 수 있고, default backend 등을 설정 가능하다.
