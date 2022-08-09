@@ -48,3 +48,8 @@ kubectl get pod
       nodeSelector:           # Pod를 배포할 노드
       containers:             # Pod 안에서 실행할 컨테이너 목록
       volumes:                # 컨테이너가 사용할 수 있는 볼륨 목록
+
+
+### volume type
+hostPath, gitRepo, ConfigMap, Secret ... 
+https://kubernetes.io/docs/concepts/storage/volumes
