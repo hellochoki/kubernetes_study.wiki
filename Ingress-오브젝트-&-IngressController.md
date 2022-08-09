@@ -7,8 +7,8 @@
 # Ingress Controller ( 객체 )
 - Ingress 규칙에 따라 트래픽 분산을 실행하기 위한 리소스
 - 다양한 종류의 Ingress Controller가 존재
-- https://kubernetes.io/ko/docs/concepts/services-networking/ingress-controllers/#%EC%B6%94%EA%B0%80-%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC
-
+- 참고 : https://kubernetes.io/ko/docs/concepts/services-networking/ingress-controllers/#%EC%B6%94%EA%B0%80-%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC
+- 참고 : https://bit.ly/3HoWwAK
 
       apiVersion: networking.k8s.io/v1
       kind: Ingress
@@ -24,6 +24,6 @@
                 path: /                    # /로 시작하는 모든 경로에 매칭
                 backend:                   # order 서비스의 80 포트로 포워딩
                   service:          
-                    name: order  
+                    name: order            # 서비스 이름
                     port:
-                      number:80
+                      number:80            # 서비스 포트
