@@ -31,3 +31,9 @@
 
 ###
 host, path 등으로 분류할 수 있고, default backend 등을 설정 가능하다.
+
+
+# 특징
+- 클라이언트는 클러스터 안에 있는 여러 Service를 하나의 IP로 접근할 수 있다.
+- 쿠버네티스 클러스터에 존재하는 Service 리소스에 대한 라우팅 규칙을 선언한다.
+- Ingress Controller가 받은 HTTP Request의 Host 헤더 정보나 URL Path에 따라 여러 서비스로 트래픽을 분산할 수 있다.
