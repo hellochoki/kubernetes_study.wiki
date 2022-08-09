@@ -55,9 +55,9 @@ hostPath, gitRepo, ConfigMap, Secret ...
 https://kubernetes.io/docs/concepts/storage/volumes
 
 # Pod 한계점
-1. Pod이 종료된 경우 -> Self-Healing이 없음 -> **"사용자가 선언한 수만큼 Pod를 유지** 해주는 ReplicaSet 오브젝트 도입
+1. Pod이 종료된 경우 -> Self-Healing이 없음 -> **사용자가 선언한 수만큼 Pod를 유지**해주는 ReplicaSet 오브젝트 도입
 2. Pod IP는 외부에서 접근할 수 없다, 그리고 생성할 떄마다 IP가 변경된다.
--> 클러스터 **외부에서 접근*할 수 있는 고정적인 단일 엔드포인트가 필요함
+-> 클러스터 **외부에서 접근**할 수 있는 고정적인 단일 엔드포인트가 필요함
 -> Pod 집합을 클러스터 외부로 노출하기 위하여 Service 오브젝트 도입
 
 
