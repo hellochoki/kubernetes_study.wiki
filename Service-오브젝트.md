@@ -9,3 +9,18 @@ Pod 추상화 = Pod들의 단일 EndPoint + LoadBalancing
 -  파드 클라이언트는 Service IP:Port를 이용해서 파드와 통신할 수 있다
 
 - Service는 Selector에 의해 선택된 파드 집합 중 임의의 파드로 트래픽을 전달한다.
+
+
+    apiVersion: v1
+    kind: Service
+    metadata: 
+      name: order
+      namespace: snackbar
+      labels: 
+        app: order
+    spec: 
+      selector:
+        app: order
+      ports:
+        - port: 80
+          targetPort: 8080
