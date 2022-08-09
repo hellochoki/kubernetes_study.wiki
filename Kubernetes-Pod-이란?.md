@@ -36,16 +36,25 @@ kubectl get pod
 
 
 # Pod 오브젝트 표현 방법
-`
-apiVersion: v1 # Kubernetes API 버전
-kind: Pod  # 오브젝트 타입
-metadata: # 오브젝트를 유일하게 식별하기 위한 정보
-  name: kube basic # 오브젝트 이름
-  labels: #  오브젝트 집합을 구할 때 사용할 이름표
-    app: kube-basic
-    project: fastcampus
-spec:
-  nodeSelector:
-  containers:
-  volumes:
-`
+
+- apiVersion: v1         # Kubernetes API 버전
+
+- kind: Pod              # 오브젝트 타입
+
+- metadata:              # 오브젝트를 유일하게 식별하기 위한 정보
+
+   name: kube basic      # 오브젝트 이름
+
+   labels:               #  오브젝트 집합을 구할 때 사용할 이름표
+
+     app: kube-basic
+
+     project: fastcampus
+
+- spec:                  # 사용자가 원하는 오브젝트의 바람직한 상태
+
+   nodeSelector:         # Pod를 배포할 노드
+
+   containers:           # Pod 안에서 실행할 컨테이너 목록
+
+   volumes:              # 컨테이너가 사용할 수 있는 볼륨 목록
