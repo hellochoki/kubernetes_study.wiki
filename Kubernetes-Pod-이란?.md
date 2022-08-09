@@ -25,3 +25,27 @@ kubectl get pod
 - 웹 서버 vs 데이터베이스, 트래픽이 많은 서비스 vs 적은 서비스
 3) 인프라 활용도가 더 높아지는 방향으로
 - 쿠버네티스가 노드 리소스 등 여러 상태를 고려하여 Pod를 스케쥴링
+
+
+# 노드 배포 과정
+1. API Server가 사용자로부터 Pod 배포 요청을 수락한다.
+2. Replication Controller가 요청 받은 수만큼 Pod Replica를 생성한다 ( Pod desired state == current state )
+3. Scheduler가 Pod을 배포할 적절한 노드를 선택한다 ( nodeSelector )
+4. 선택된 node 내의 kublet가 이벤트를 수신하고, Container Runtime에게 이미지를 다운로드하고 컨테이너를 실행하는 명령을 내린다.
+5. kublet은 배포가 잘 완료되었는지, 상태를 API Server로 주기적으로 전송
+
+
+# Pod 오브젝트 표현 방법
+`
+apiVersion: v1 # Kubernetes API 버전
+kind: Pod  # 오브젝트 타입
+metadata: # 오브젝트를 유일하게 식별하기 위한 정보
+  name: kube basic # 오브젝트 이름
+  labels: #  오브젝트 집합을 구할 때 사용할 이름표
+    app: kube-basic
+    project: fastcampus
+spec:
+  nodeSelector:
+  containers:
+  volumes:
+`
